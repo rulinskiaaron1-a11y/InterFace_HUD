@@ -74,7 +74,7 @@ public final class Multibind {
     public static void beforeClick(InputConstants.Key key) {
         CLICKS.clear();
         for (KeyMapping m : originalsWithExtras(key)) {
-            if (heldByOther(m, key)) CLICKS.put(m, ((KeyMappingAccessor) m).interfacehud$clickCount());
+            if (repeat && heldByOther(m, key)) CLICKS.put(m, ((KeyMappingAccessor) m).interfacehud$clickCount());
         }
     }
 
@@ -83,7 +83,8 @@ public final class Multibind {
         CLICKS.clear();
         for (String name : BindingStore.namesFor(key)) {
             KeyMapping m = find(name);
-            if (m == null || original(m).equals(key) || heldByOther(m, key)) continue;
+            // Every new press counts, even if another input for this action is still down.
+            if (m == null || original(m).equals(key) || (repeat && heldByOther(m, key))) continue;
             // A held keyboard key must not re-attack or re-use like OS key repeat would.
             if (repeat && key.getType() == InputConstants.Type.KEYSYM && isMouseAction(m)) continue;
             KeyMappingAccessor a = (KeyMappingAccessor) m;
