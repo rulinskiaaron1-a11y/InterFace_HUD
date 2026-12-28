@@ -10,5 +10,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.2.1' }
       - run: gradle build
+        working-directory: interfacehud-1.21.11-source/interfacehud
       - uses: actions/upload-artifact@v4
-        with: { name: interfacehud-jar, path: build/libs/ }
+        with:
+          name: interfacehud-jar
+          path: interfacehud-1.21.11-source/interfacehud/build/libs/
