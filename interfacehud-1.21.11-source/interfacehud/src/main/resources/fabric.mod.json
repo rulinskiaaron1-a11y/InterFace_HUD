@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "interfacehud",
+  "version": "${version}",
+  "name": "InterFace HUD",
+  "description": "Assign unlimited extra keys and mouse buttons to any keybind. Press L.",
+  "environment": "client",
+  "license": "MIT",
+  "entrypoints": { "client": ["dev.interfacehud.InterfaceHud"] },
+  "mixins": ["interfacehud.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

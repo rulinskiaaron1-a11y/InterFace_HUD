@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.interfacehud.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["KeyMappingAccessor", "KeyMappingMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
